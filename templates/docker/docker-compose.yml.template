@@ -1,0 +1,109 @@
+# docker-compose.yml — Template propre
+# Utilisation : cp docker-compose.yml.template docker-compose.yml
+# Adapter selon le projet (app seule, app+db, app+db+redis…)
+
+# ─────────────────────────────────────────────────────────────────────
+# Variante 1 : Application seule (sans base de données)
+# ─────────────────────────────────────────────────────────────────────
+# services:
+#   app:
+#     build: .
+#     image: myapp:latest
+#     container_name: myapp
+#     restart: unless-stopped
+#     environment:
+#       - PYTHONUNBUFFERED=1
+#       - SECRET_KEY=${SECRET_KEY:-changeme}
+#       - DEBUG=${DEBUG:-false}
+#     ports:
+#       - "8000:8000"
+#     networks:
+#       - app-network
+#
+# networks:
+#   app-network:
+#     driver: bridge
+
+# ─────────────────────────────────────────────────────────────────────
+# Variante 2 : Application + PostgreSQL (plus courant en examen)
+# ─────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Service application ───────────────────────────────────────────
+  app:
+    build: .                              # builder depuis le Dockerfile local
+    image: myapp:latest                   # nom de l'image résultante
+    container_name: myapp                 # nom du container
+    restart: unless-stopped              # relancer si crash
+    depends_on:
+      db:
+        condition: service_healthy        # attendre que db soit healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://user:password@db:5432/mydb}
+      SECRET_KEY: ${SECRET_KEY:-changeme}
+      DEBUG: ${DEBUG:-false}
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "8000:8000"                       # HOST:CONTAINER
+    volumes:
+      - ./logs:/app/logs                  # logs persistants (optionnel)
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ── Service base de données ───────────────────────────────────────
+  db:
+    image: postgres:15-alpine             # image légère PostgreSQL
+    container_name: mydb
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mydb}
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data  # données persistantes
+    ports:
+      - "5432:5432"                       # retirer en production
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-mydb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── Service Redis (optionnel) ────────────────────────────────────
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: myredis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - app-network
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 3
+
+# ─────────────────────────────────────────────────────────────────────
+# Volumes nommés (données persistantes)
+# ─────────────────────────────────────────────────────────────────────
+volumes:
+  pg_data:
+    driver: local
+
+# ─────────────────────────────────────────────────────────────────────
+# Réseaux
+# ─────────────────────────────────────────────────────────────────────
+networks:
+  app-network:
+    driver: bridge

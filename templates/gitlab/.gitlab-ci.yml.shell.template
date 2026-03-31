@@ -1,0 +1,202 @@
+# .gitlab-ci.yml — Template runner SHELL
+# Pour un runner avec executor=shell (s'exécute directement sur la VM)
+# Plus simple que le runner Docker, idéal pour VM d'examen
+# Adapter : DEPLOY_DIR, port de l'application, seuil de couverture
+
+# ─────────────────────────────────────────────────────────────────────
+# Stages du pipeline (ordre logique)
+# ─────────────────────────────────────────────────────────────────────
+stages:
+  - lint
+  - test
+  - build
+  - security
+  - deploy
+
+# ─────────────────────────────────────────────────────────────────────
+# Variables globales
+# ─────────────────────────────────────────────────────────────────────
+variables:
+  # Dossier de cache pip (persistant entre les builds)
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  # Dossier de déploiement sur la VM (à définir dans les variables GitLab)
+  DEPLOY_DIR: "${DEPLOY_DIR:-/srv/app}"
+
+# ─────────────────────────────────────────────────────────────────────
+# Cache global (pip + venv)
+# ─────────────────────────────────────────────────────────────────────
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .cache/pip/
+    - .venv/
+
+# ─────────────────────────────────────────────────────────────────────
+# STAGE : lint
+# ─────────────────────────────────────────────────────────────────────
+lint:
+  stage: lint
+  before_script:
+    - python3 -m venv .venv
+    - source .venv/bin/activate
+    - pip install ruff
+  script:
+    - source .venv/bin/activate
+    - ruff check . --output-format=text
+  after_script:
+    - deactivate 2>/dev/null || true
+  allow_failure: false
+  rules:
+    - when: always
+
+# ─────────────────────────────────────────────────────────────────────
+# STAGE : test
+# ─────────────────────────────────────────────────────────────────────
+test:
+  stage: test
+  before_script:
+    - python3 -m venv .venv
+    - source .venv/bin/activate
+    - pip install -r requirements.txt
+    - pip install pytest pytest-cov
+  script:
+    - source .venv/bin/activate
+    - pytest tests/ -v
+        --junit-xml=report.xml
+        --cov=app
+        --cov-report=xml:coverage.xml
+        --cov-report=html:htmlcov/
+        --cov-fail-under=50
+  after_script:
+    - deactivate 2>/dev/null || true
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    paths:
+      - htmlcov/
+    expire_in: 1 week
+  rules:
+    - when: always
+
+# ─────────────────────────────────────────────────────────────────────
+# STAGE : build
+# ─────────────────────────────────────────────────────────────────────
+build:
+  stage: build
+  script:
+    - docker build -t "$CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA" .
+    - docker tag "$CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA" "$CI_PROJECT_NAME:latest"
+    - echo "Image built: $CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA"
+    - docker images | grep "$CI_PROJECT_NAME"
+  rules:
+    - when: always
+
+# ─────────────────────────────────────────────────────────────────────
+# STAGE : security
+# ─────────────────────────────────────────────────────────────────────
+bandit:
+  stage: security
+  before_script:
+    - python3 -m venv .venv
+    - source .venv/bin/activate
+    - pip install bandit
+  script:
+    - source .venv/bin/activate
+    - bandit -r app/ -f json -o bandit-report.json || true
+    - bandit -r app/ --severity-level medium || true
+  after_script:
+    - deactivate 2>/dev/null || true
+  artifacts:
+    paths:
+      - bandit-report.json
+    when: always
+    expire_in: 1 week
+  allow_failure: true
+  rules:
+    - when: always
+
+pip-audit:
+  stage: security
+  before_script:
+    - python3 -m venv .venv
+    - source .venv/bin/activate
+    - pip install pip-audit
+  script:
+    - source .venv/bin/activate
+    - pip-audit -r requirements.txt -f json -o pip-audit-report.json || true
+    - pip-audit -r requirements.txt || true
+  after_script:
+    - deactivate 2>/dev/null || true
+  artifacts:
+    paths:
+      - pip-audit-report.json
+    when: always
+    expire_in: 1 week
+  allow_failure: true
+  rules:
+    - when: always
+
+trivy:
+  stage: security
+  script:
+    # Installer trivy si absent
+    - |
+      if ! command -v trivy &> /dev/null; then
+        curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+      fi
+    - trivy image --format json --output trivy-report.json "$CI_PROJECT_NAME:latest" || true
+    - trivy image --severity HIGH,CRITICAL "$CI_PROJECT_NAME:latest" || true
+  artifacts:
+    paths:
+      - trivy-report.json
+    when: always
+    expire_in: 1 week
+  allow_failure: true
+  rules:
+    - when: always
+
+# ─────────────────────────────────────────────────────────────────────
+# STAGE : deploy
+# ─────────────────────────────────────────────────────────────────────
+deploy:
+  stage: deploy
+  script:
+    # Créer le dossier de déploiement si nécessaire
+    - mkdir -p "$DEPLOY_DIR"
+
+    # Copier les fichiers vers le dossier de déploiement
+    - cp docker-compose.yml "$DEPLOY_DIR/"
+    - cp -r app/ "$DEPLOY_DIR/" 2>/dev/null || true
+    - cp requirements.txt "$DEPLOY_DIR/" 2>/dev/null || true
+    - cp Dockerfile "$DEPLOY_DIR/" 2>/dev/null || true
+    - cp .dockerignore "$DEPLOY_DIR/" 2>/dev/null || true
+
+    # Créer le fichier .env depuis les variables GitLab
+    - |
+      cat > "$DEPLOY_DIR/.env" << EOF
+      SECRET_KEY=${SECRET_KEY:-changeme}
+      DEBUG=false
+      DATABASE_URL=${DATABASE_URL:-sqlite:///./app.db}
+      EOF
+
+    # Déployer avec docker compose
+    - cd "$DEPLOY_DIR"
+    - docker compose pull 2>/dev/null || true
+    - docker compose build
+    - docker compose up -d --remove-orphans
+    - docker compose ps
+
+    # Health check
+    - sleep 5
+    - curl -f http://localhost:8000/health && echo "Déploiement OK" || (docker compose logs app && exit 1)
+  environment:
+    name: production
+    url: http://localhost:8000
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: on_success

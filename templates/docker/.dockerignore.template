@@ -1,0 +1,109 @@
+# .dockerignore — Template standard Python
+# Copier à la racine du projet : cp .dockerignore.template .dockerignore
+# Exclure ce qui ne doit PAS être copié dans l'image Docker
+
+# ── Environnements virtuels Python ──
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# ── Cache Python ──
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ── Tests et couverture ──
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.xml
+!requirements*.xml
+
+# ── Distribution / Build Python ──
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ── Outils de développement ──
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# ── Secrets et configuration locale ──
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.cert
+secrets/
+.secrets/
+
+# ── Git ──
+.git/
+.gitignore
+.gitattributes
+
+# ── Docker ──
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# ── CI/CD ──
+.gitlab-ci.yml
+.github/
+
+# ── Documentation ──
+docs/
+*.md
+README*
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Logs ──
+*.log
+logs/
+
+# ── Node.js (si frontend dans le même repo) ──
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ── Données de test ──
+tests/
+test/
+*_test.py
+test_*.py
+conftest.py
+pytest.ini
+setup.cfg
+pyproject.toml
+
+# ── Artefacts de scan ──
+*-report.json
+bandit-report.*
+trivy-report.*
+pip-audit-report.*
