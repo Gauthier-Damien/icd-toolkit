@@ -1,0 +1,73 @@
+# Dockerfile Python — Template propre
+# Utilisation : cp Dockerfile.python.template Dockerfile
+# Adapter : IMAGE_VERSION, PORT, CMD
+
+# ─────────────────────────────────────────
+# 1. Image de base
+# ─────────────────────────────────────────
+FROM python:3.11-slim
+
+# ─────────────────────────────────────────
+# 2. Variables d'environnement Python
+# ─────────────────────────────────────────
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# ─────────────────────────────────────────
+# 3. Répertoire de travail
+# ─────────────────────────────────────────
+WORKDIR /app
+
+# ─────────────────────────────────────────
+# 4. Dépendances système (si nécessaires)
+#    Décommenter si des libs C sont requises
+# ─────────────────────────────────────────
+# RUN apt-get update \
+#     && apt-get install -y --no-install-recommends \
+#         gcc \
+#         libpq-dev \
+#     && rm -rf /var/lib/apt/lists/*
+
+# ─────────────────────────────────────────
+# 5. Copier UNIQUEMENT les fichiers de dépendances
+#    (avant le code → exploite le cache Docker)
+# ─────────────────────────────────────────
+COPY requirements.txt .
+
+# ─────────────────────────────────────────
+# 6. Installer les dépendances Python
+# ─────────────────────────────────────────
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ─────────────────────────────────────────
+# 7. Copier le code applicatif
+#    (en dernier → le cache est invalidé
+#     uniquement si le code change)
+# ─────────────────────────────────────────
+COPY . .
+
+# ─────────────────────────────────────────
+# 8. Créer un utilisateur non-root (sécurité)
+# ─────────────────────────────────────────
+RUN adduser --disabled-password --gecos '' appuser \
+    && chown -R appuser:appuser /app
+USER appuser
+
+# ─────────────────────────────────────────
+# 9. Port exposé (documentation seulement)
+# ─────────────────────────────────────────
+EXPOSE 8000
+
+# ─────────────────────────────────────────
+# 10. Commande de démarrage
+# ─────────────────────────────────────────
+# FastAPI avec uvicorn :
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# Flask avec gunicorn :
+# CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "app.main:app"]
+
+# Flask built-in (dev seulement) :
+# CMD ["python", "-m", "flask", "--app", "app.main", "run", "--host", "0.0.0.0", "--port", "8000"]
