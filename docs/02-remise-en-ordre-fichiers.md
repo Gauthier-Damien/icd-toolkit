@@ -1,8 +1,7 @@
-# 02 — Remise en ordre des fichiers fournis
+# 02 — Remise en ordre des fichiers
 
-> Les fichiers Dockerfile, docker-compose.yml et .gitlab-ci.yml
-> doivent être dans un ordre professionnel et fonctionnel. Ce guide te montre comment
-> les remettre dans un ordre professionnel et fonctionnel.
+> Ce guide montre comment structurer les fichiers Dockerfile, docker-compose.yml
+> et .gitlab-ci.yml dans un ordre professionnel et fonctionnel.
 
 ---
 

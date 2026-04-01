@@ -1,13 +1,13 @@
 # 00 — Checklist de démarrage CI/CD
 
 > Procédure chronologique pour démarrer un projet CI/CD.  
-> Objectif : pipeline vert + déploiement fonctionnel + documentation.
+> Objectif : pipeline vert + déploiement fonctionnel.
 
 ---
 
 ## Phase 1 — Prise en main (15 min)
 
-- [ ] Lire le `README` du projet fourni  
+- [ ] Lire le `README` du projet  
   - Identifier le framework (FastAPI / Flask / Django)  
   - Identifier le port exposé  
   - Identifier la commande de démarrage  
@@ -32,7 +32,7 @@
 
 ### A. Dockerfile
 
-1. Ouvrir le Dockerfile fourni
+1. Ouvrir le Dockerfile
 2. Appliquer l'ordre standard (voir [`docs/02-remise-en-ordre-fichiers.md`](02-remise-en-ordre-fichiers.md)) :
    ```
    FROM → ENV → WORKDIR → COPY requirements → RUN pip install → COPY . → EXPOSE → CMD
@@ -97,13 +97,14 @@
 
 ---
 
-## Phase 5 — Documentation (40 min)
+## Phase 5 — Mise à jour du README (optionnel)
 
-- [ ] Décrire le pipeline (stages, jobs, artefacts)
-- [ ] Décrire les tests (unitaires, API, lint)
-- [ ] Décrire la sécurité (bandit, pip-audit, trivy)
-- [ ] Décrire le déploiement
-- [ ] Identifier les limites/risques
+- [ ] Mettre à jour le `README.md` du projet pour refléter :
+  - Les prérequis (Docker, Python, etc.)
+  - Les commandes de lancement (`docker compose up`, `pytest`, etc.)
+  - La structure du pipeline (stages, jobs)
+  - Les variables CI/CD à définir
+- [ ] Vérifier que les badges GitLab CI passent au vert (pipeline status)
 
 ---
 
@@ -133,5 +134,5 @@ sudo gitlab-runner restart
 | Remise en ordre        | 25 min           |
 | Push + pipeline vert   | 30 min           |
 | Deploy                 | 20 min           |
-| Documentation          | 40 min           |
-| **Total**              | **~2h10**        |
+| Mise à jour README     | 15 min           |
+| **Total**              | **~1h45**        |

@@ -78,7 +78,7 @@ git push
 ## Initialiser un dépôt local et le lier à GitLab
 
 ```bash
-# Dans le dossier du projet fourni
+# Dans le dossier du projet
 cd /chemin/vers/projet
 
 # Initialiser git
