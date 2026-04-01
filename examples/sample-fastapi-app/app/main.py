@@ -1,5 +1,5 @@
 """
-Sample FastAPI application — EC03 CI/CD Toolkit
+Sample FastAPI application — ICD CI/CD Toolkit
 Point d'entrée principal de l'application.
 """
 from fastapi import FastAPI
@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 app = FastAPI(
     title="Sample FastAPI App",
-    description="Exemple d'application FastAPI pour EC03",
+    description="Exemple d'application FastAPI pour le toolkit ICD CI/CD",
     version="1.0.0",
 )
 
@@ -37,7 +37,7 @@ def health_check() -> HealthResponse:
 @app.get("/", tags=["general"])
 def root() -> dict:
     """Page d'accueil."""
-    return {"message": "Bienvenue sur l'API FastAPI EC03"}
+    return {"message": "Bienvenue sur l'API FastAPI ICD Toolkit"}
 
 
 @app.get("/items/{item_id}", response_model=ItemResponse, tags=["items"])

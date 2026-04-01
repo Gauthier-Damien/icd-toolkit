@@ -1,5 +1,5 @@
 """
-Tests de l'application FastAPI — EC03 CI/CD Toolkit
+Tests de l'application FastAPI — ICD CI/CD Toolkit
 Tests unitaires et tests d'intégration API via TestClient.
 """
 import pytest

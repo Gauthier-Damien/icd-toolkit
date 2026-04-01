@@ -1,6 +1,6 @@
 # Annexe A2 — Git : bases et commandes utiles
 
-> Référence rapide Git pour l'épreuve EC03.  
+> Référence rapide Git pour travailler avec GitLab.  
 > Focus sur les commandes nécessaires pour travailler avec GitLab.
 
 ---
@@ -19,7 +19,7 @@ git config --list
 
 ---
 
-## Workflow typique (Jour J)
+## Workflow typique
 
 ### 1. Cloner un projet depuis GitLab
 

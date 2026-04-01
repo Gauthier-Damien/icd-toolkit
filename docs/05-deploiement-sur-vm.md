@@ -7,7 +7,7 @@
 
 ## A. Stratégie générale
 
-Sur une VM d'examen avec GitLab self-hosted :
+Sur une VM Debian avec GitLab self-hosted :
 - L'application doit tourner en containers Docker
 - Le déploiement = `docker compose up -d` sur la VM
 - La VM joue à la fois le rôle de **serveur GitLab**, **runner CI/CD** et **serveur d'application**

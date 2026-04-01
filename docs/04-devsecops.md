@@ -1,7 +1,7 @@
 # 04 — DevSecOps (Sécurité dans le pipeline)
 
 > Intégrer la sécurité dans chaque étape du pipeline CI/CD.
-> Approche pragmatique pour l'épreuve EC03.
+> Approche pragmatique pour tout projet CI/CD sur VM Debian.
 
 ---
 
@@ -209,7 +209,7 @@ gitleaks:
 
 ---
 
-## G. Stratégie de seuils recommandée pour l'épreuve
+## G. Stratégie de seuils recommandée
 
 ```yaml
 # Stratégie "informative" (ne bloque pas) :
@@ -220,7 +220,7 @@ allow_failure: true   # sur tous les jobs security
 # - trivy : échoue sur CRITICAL (--exit-code 1 --severity CRITICAL)
 ```
 
-Pour l'épreuve, la stratégie **informative** (avec artefacts) est suffisante et
+La stratégie **informative** (avec artefacts) est suffisante et
 montre la démarche DevSecOps sans risquer de bloquer le pipeline sur des
 faux positifs.
 

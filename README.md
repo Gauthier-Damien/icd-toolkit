@@ -1,7 +1,7 @@
-# EC03 — Toolkit CI/CD GitLab (Debian x64 + VM VirtualBox)
+# ICD Toolkit — CI/CD GitLab (Debian x64 + VM VirtualBox)
 
-Ce dépôt est un **kit de préparation à l'épreuve EC03** (CI/CD avec GitLab sur VM Debian).  
-Il contient : documentation, templates, scripts, exemples d'applications (FastAPI & Flask), checklist Jour J.
+Ce dépôt est un **toolkit CI/CD** pour travailler avec GitLab sur VM Debian.  
+Il contient : documentation, templates, scripts, exemples d'applications (FastAPI & Flask), checklist de démarrage.
 
 ---
 
@@ -11,7 +11,7 @@ Il contient : documentation, templates, scripts, exemples d'applications (FastAP
 icd-toolkit/
   README.md                        ← ce fichier
   docs/
-    00-checklist-jour-j.md         ← procédure pas-à-pas le Jour J
+    00-checklist-demarrage.md      ← procédure de démarrage pas-à-pas
     01-setup-vm-gitlab-runner.md   ← préparation VM Debian + runner
     02-remise-en-ordre-fichiers.md ← remettre Dockerfile/compose/CI en ordre
     03-pipeline-gitlab-ci-reference.md ← pipeline de référence (stages/jobs)
@@ -47,7 +47,7 @@ icd-toolkit/
 
 ## Utilisation rapide
 
-### Cloner ce toolkit sur la VM d'examen
+### Cloner ce toolkit sur la VM
 
 ```bash
 git clone https://github.com/Gauthier-Damien/icd-toolkit.git ~/toolkit
@@ -71,7 +71,7 @@ bash ~/toolkit/scripts/test.sh
 
 ---
 
-## Contexte de l'épreuve
+## Contexte d'utilisation
 
 | Élément            | Valeur                          |
 |--------------------|----------------------------------|
@@ -86,7 +86,7 @@ bash ~/toolkit/scripts/test.sh
 
 ## Documents clés (ordre de lecture conseillé)
 
-1. [`docs/00-checklist-jour-j.md`](docs/00-checklist-jour-j.md) — **lire en premier**
+1. [`docs/00-checklist-demarrage.md`](docs/00-checklist-demarrage.md) — **lire en premier**
 2. [`docs/01-setup-vm-gitlab-runner.md`](docs/01-setup-vm-gitlab-runner.md)
 3. [`docs/02-remise-en-ordre-fichiers.md`](docs/02-remise-en-ordre-fichiers.md)
 4. [`docs/03-pipeline-gitlab-ci-reference.md`](docs/03-pipeline-gitlab-ci-reference.md)

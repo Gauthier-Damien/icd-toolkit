@@ -1,4 +1,4 @@
-# Sample FastAPI App — EC03 CI/CD Toolkit
+# Sample FastAPI App — ICD CI/CD Toolkit
 
 Application FastAPI minimale servant d'exemple pour valider les templates CI/CD.
 

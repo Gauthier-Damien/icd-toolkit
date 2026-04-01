@@ -1,4 +1,4 @@
-# Sample Flask App — EC03 CI/CD Toolkit
+# Sample Flask App — ICD CI/CD Toolkit
 
 Application Flask minimale servant d'exemple pour valider les templates CI/CD.
 

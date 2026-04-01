@@ -25,7 +25,7 @@
 #     driver: bridge
 
 # ─────────────────────────────────────────────────────────────────────
-# Variante 2 : Application + PostgreSQL (plus courant en examen)
+# Variante 2 : Application + PostgreSQL (configuration la plus courante)
 # ─────────────────────────────────────────────────────────────────────
 
 services:

@@ -1,5 +1,5 @@
 """
-Sample Flask application — EC03 CI/CD Toolkit
+Sample Flask application — ICD CI/CD Toolkit
 Point d'entrée principal de l'application.
 """
 import json
@@ -24,7 +24,7 @@ def health_check() -> Response:
 @app.get("/")
 def root() -> Response:
     """Page d'accueil."""
-    return jsonify({"message": "Bienvenue sur l'API Flask EC03"})
+    return jsonify({"message": "Bienvenue sur l'API Flask ICD Toolkit"})
 
 
 @app.get("/items/<int:item_id>")

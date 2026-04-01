@@ -6,7 +6,7 @@
 set -e
 
 echo "═══════════════════════════════════════════════════════════"
-echo " EC03 Toolkit — Vérifications pré-push"
+echo " ICD Toolkit — Vérifications pré-push"
 echo "═══════════════════════════════════════════════════════════"
 
 # Couleurs

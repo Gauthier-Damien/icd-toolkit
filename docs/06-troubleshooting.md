@@ -1,6 +1,6 @@
 # 06 — Troubleshooting (Erreurs classiques)
 
-> Solutions aux problèmes les plus courants rencontrés lors de l'examen.
+> Solutions aux problèmes les plus courants rencontrés avec le pipeline CI/CD.
 
 ---
 

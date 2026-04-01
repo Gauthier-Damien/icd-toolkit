@@ -1,7 +1,7 @@
-# 00 — Checklist Jour J (EC03 CI/CD)
+# 00 — Checklist de démarrage CI/CD
 
-> Procédure chronologique à suivre le jour de l'épreuve.  
-> Objectif : pipeline vert + déploiement fonctionnel + documentation en ~3 h.
+> Procédure chronologique pour démarrer un projet CI/CD.  
+> Objectif : pipeline vert + déploiement fonctionnel + documentation.
 
 ---
 
@@ -99,11 +99,11 @@
 
 ## Phase 5 — Documentation (40 min)
 
-- [ ] Décrire le pipeline (stages, jobs, artefacts) → C16
-- [ ] Décrire les tests (unitaires, API, lint) → C17
-- [ ] Décrire la sécurité (bandit, pip-audit, trivy) → C18
-- [ ] Décrire le déploiement → C19
-- [ ] Identifier les limites/risques → C20
+- [ ] Décrire le pipeline (stages, jobs, artefacts)
+- [ ] Décrire les tests (unitaires, API, lint)
+- [ ] Décrire la sécurité (bandit, pip-audit, trivy)
+- [ ] Décrire le déploiement
+- [ ] Identifier les limites/risques
 
 ---
 

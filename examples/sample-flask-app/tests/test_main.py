@@ -1,5 +1,5 @@
 """
-Tests de l'application Flask — EC03 CI/CD Toolkit
+Tests de l'application Flask — ICD CI/CD Toolkit
 Tests unitaires et tests d'intégration API via Flask test client.
 """
 import pytest

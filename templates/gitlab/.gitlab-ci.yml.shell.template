@@ -1,6 +1,6 @@
 # .gitlab-ci.yml — Template runner SHELL
 # Pour un runner avec executor=shell (s'exécute directement sur la VM)
-# Plus simple que le runner Docker, idéal pour VM d'examen
+# Plus simple que le runner Docker, idéal pour VM avec accès direct
 # Adapter : DEPLOY_DIR, port de l'application, seuil de couverture
 
 # ─────────────────────────────────────────────────────────────────────
